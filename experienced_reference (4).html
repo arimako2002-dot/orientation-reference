@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経験者対応リファレンス</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: #2a2f45;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --warn: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #8892a4;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 24px 16px;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 28px;
+    padding-left: 16px;
+  }
+
+  /* タブ */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: inherit;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* カード */
+  .cards { display: none; flex-direction: column; gap: 16px; }
+  .cards.active { display: flex; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header:hover { background: #222840; }
+  .lang-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+  }
+  .badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-required { background: #3a2a10; color: #fb923c; border: 1px solid #92400e; }
+  .badge-web { background: #1d3a5f; color: #60a5fa; }
+  .badge-eng { background: #1a3a2a; color: #34d399; }
+  .badge-app { background: #2d1f4a; color: #a78bfa; }
+  .badge-movie { background: #3a2a10; color: #f59e0b; }
+  .badge-ai { background: #1f2d3a; color: #38bdf8; }
+  .badge-design { background: #3a1f2d; color: #f472b6; }
+  .chevron {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: transform .2s;
+  }
+  .card.open .chevron { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 16px;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card.open .card-body { display: flex; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .desc { color: var(--text); font-size: 13px; }
+  .frameworks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fw-tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--accent2);
+    font-weight: 600;
+  }
+  .comeback {
+    background: #1a1f10;
+    border: 1px solid #2d3a1a;
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #d1fae5;
+    line-height: 1.8;
+  }
+  .comeback-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent3);
+    margin-bottom: 6px;
+    letter-spacing: .08em;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* 検索 */
+  .search-wrap {
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px 10px 36px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap::before {
+    content: '🔍';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+  }
+  .no-result {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 32px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<h1>経験者対応リファレンス</h1>
+<p class="subtitle">経験者から質問が来た時の対応トーク集｜タップで展開</p>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="言語・ツール名で検索...">
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('all', this)">すべて</button>
+  <button class="tab-btn" onclick="switchTab('required', this)">🔒 研修必修</button>
+  <button class="tab-btn" onclick="switchTab('lang', this)">言語</button>
+  <button class="tab-btn" onclick="switchTab('tool', this)">ツール</button>
+  <button class="tab-btn" onclick="switchTab('web', this)">WEBデザイン寄り</button>
+  <button class="tab-btn" onclick="switchTab('eng', this)">エンジニア寄り</button>
+  <button class="tab-btn" onclick="switchTab('app', this)">アプリ寄り</button>
+</div>
+
+<div id="cardContainer"></div>
+
+<script>
+const data = [
+  {
+    name: "HTML / CSS",
+    type: "lang",
+    required: true,
+    category: ["web"],
+    badge: [{ label: "🔒 研修必修", cls: "badge-required" }, { label: "WEBデザイン寄り", cls: "badge-web" }],
+    desc: "ウェブサイトの骨格（HTML）と見た目（CSS）を作る、すべてのウェブ開発の土台となる言語。日本語でいうひらがなとカタカナのような関係。HTMLで構造を作り、CSSで色・レイアウト・装飾を整える。この2つを理解すれば今見ているウェブサイトの仕組みが全部見えてくる。",
+    frameworks: ["Sass／SCSS（CSS拡張言語）", "Bootstrap（CSSフレームワーク）", "Tailwind CSS（ユーティリティCSS）"],
+    comeback: "「HTML・CSSの経験があるんですね！弊社のデザイナーはコーディングまで一人で担当するので、その経験はそのまま実務で活かせます。研修の飛び級試験も活用して、TypeScriptやFigmaと組み合わせると即戦力として現場に出られるスピードが全然違いますよ。」"
+  },
+  {
+    name: "JavaScript",
+    type: "lang",
+    required: true,
+    category: ["web", "app"],
+    badge: [{ label: "🔒 研修必修", cls: "badge-required" }, { label: "WEB寄り", cls: "badge-web" }],
+    desc: "ウェブサイトに動きをつけるための言語。ボタンを押したら何かが動く・フォームの入力チェック・アニメーションなど、ユーザーの操作に反応するすべての処理を担当する。書き方の自由度が高く、フロントエンド・バックエンド両方で使える唯一の言語でもある。",
+    frameworks: ["React（UIライブラリ、最も人気）", "Vue.js（軽量フレームワーク）", "Node.js（サーバーサイドJS）", "Next.js（Reactベースのフレームワーク）"],
+    comeback: "「JavaScriptの経験があれば基礎はしっかりありますね。弊社では今TypeScriptがメインなんですが、JSがわかってればTSへの移行は比較的スムーズです。ReactやVueなど触ったことがあればより現場で即戦力になれますよ。」"
+  },
+  {
+    name: "TypeScript",
+    type: "lang",
+    required: true,
+    category: ["web", "app"],
+    badge: [{ label: "🔒 研修必修", cls: "badge-required" }, { label: "WEB・アプリ寄り", cls: "badge-web" }],
+    desc: "JavaScriptに『型』の概念を加えた言語。MicrosoftやAppleのアプリ開発でも採用されており、現在のウェブ・アプリ開発のデファクトスタンダード。JavaScriptより安全で読みやすいコードが書けるため、大規模プロジェクトで特に重宝される。",
+    frameworks: ["React + TypeScript（最も主流の組み合わせ）", "Next.js（フルスタックフレームワーク）", "Angular（Googleのフレームワーク）", "NestJS（バックエンド）"],
+    comeback: "「TypeScriptの経験があるのは今の市場では本当に強いですよ。弊社案件でもTypeScript比率が年々上がっていて、できるデザイナー・エンジニアほどここを押さえています。Reactやフレームワークと組み合わせてどこまで触ったか聞いてもいいですか？」"
+  },
+  {
+    name: "Java",
+    type: "lang",
+    required: true,
+    category: ["eng", "app"],
+    badge: [{ label: "🔒 研修必修", cls: "badge-required" }, { label: "エンジニア寄り", cls: "badge-eng" }],
+    desc: "世界で最も使われてきたプログラミング言語のひとつ。銀行・保険・公共インフラなど大規模な業務システム開発で今も圧倒的シェアを持つ。オブジェクト指向の考え方を体系的に学べるため、他の言語への応用も効く。AndroidアプリやAPIサーバー開発にも使われる。",
+    frameworks: ["Spring Boot（業務システム開発の定番）", "Maven／Gradle（ビルドツール）", "Hibernate（データベース連携）", "JUnit（テストフレームワーク）"],
+    comeback: "「Javaの経験があれば大規模案件での即戦力になれますね。弊社でも銀行・金融系・インフラ系のJava案件は多くて、Spring Bootの経験があれば特に引き合いが強いです。弊社研修でさらに深めながら、Java Silverの資格取得も目指せますよ。」"
+  },
+  {
+    name: "PHP",
+    type: "lang",
+    category: ["web", "eng"],
+    badge: [{ label: "WEB寄り", cls: "badge-web" }, { label: "エンジニア", cls: "badge-eng" }],
+    desc: "サーバーサイドのウェブ開発言語。ユーザーの操作に応じてサーバー側で処理を行い、動的なページを生成する。WordPressの開発言語でもあり、企業サイト・ECサイト・ブログ系の案件で今も圧倒的需要がある。",
+    frameworks: ["Laravel（最も人気のPHPフレームワーク）", "WordPress（CMS）", "Symfony", "CakePHP"],
+    comeback: "「PHPの経験があるんですね、それは現場でもすぐ活かせます。弊社の案件でもWordPress・Laravel案件は多いので、研修でTypeScriptやJavaも並行して習得しておくと、できる案件の幅がぐっと広がりますよ。」"
+  },
+  {
+    name: "Ruby",
+    type: "lang",
+    category: ["eng"],
+    badge: [{ label: "エンジニア寄り", cls: "badge-eng" }],
+    desc: "日本人エンジニア・まつもとゆきひろ氏が開発した言語。読みやすくシンプルな文法が特徴。Ruby on Railsと組み合わせてウェブサービスを高速開発するのに使われる。スタートアップ・SaaS系で人気が高い。",
+    frameworks: ["Ruby on Rails（MVCフレームワーク、圧倒的シェア）", "Sinatra（軽量フレームワーク）"],
+    comeback: "「Railsの経験があれば開発スピードの感覚はもう身についてますね。弊社ではTypeScriptやJavaの案件が中心なので、研修でその辺りも並行して習得しておくとより多くの案件に対応できるようになります。」"
+  },
+  {
+    name: "Python",
+    type: "lang",
+    category: ["eng", "ai"],
+    badge: [{ label: "エンジニア寄り", cls: "badge-eng" }, { label: "AI・データ寄り", cls: "badge-ai" }],
+    desc: "現在最も注目度が高い言語の一つ。AI・機械学習・データ分析・自動化ツール開発に使われる。文法がシンプルで学びやすく、ライブラリが豊富。2025年以降はAI開発の現場での需要が急増している。",
+    frameworks: ["Django（ウェブフレームワーク）", "Flask（軽量ウェブフレームワーク）", "TensorFlow／PyTorch（AI・機械学習）", "Pandas／NumPy（データ分析）", "FastAPI（API開発）"],
+    comeback: "「Pythonの経験は今の時代すごく武器になりますよ。特にAI関連の案件は年々増えていて、弊社のプロジェクト依頼でもAI絡みのものが出てきています。研修で土台を固めながら、Pythonの強みを掛け合わせると市場価値がかなり高くなりますね。」"
+  },
+  {
+    name: "APEX",
+    type: "lang",
+    category: ["eng"],
+    badge: [{ label: "エンジニア（業務系）", cls: "badge-eng" }],
+    desc: "Salesforceプラットフォーム専用のプログラミング言語。世界中の大企業が使う営業・顧客管理ツール（CRM）をカスタマイズ・拡張するために使う。使える人材が少ないため市場での希少価値が高い。",
+    frameworks: ["Salesforce Lightning（UIフレームワーク）", "Visualforce（画面開発）", "LWC（Lightning Web Components）"],
+    comeback: "「APEXの経験者は本当に少ないので、それだけで差別化になります。Salesforce関連の案件は大手企業からの依頼が多くて単価も高め。研修でJavaとの書き方の共通点も学べるので、並行して習得しておくと一気に市場価値上がりますよ。」"
+  },
+  {
+    name: "C++",
+    type: "lang",
+    category: ["eng"],
+    badge: [{ label: "エンジニア（ゲーム・組込み）", cls: "badge-eng" }],
+    desc: "処理速度が非常に速く、ゲーム開発・ロボット・自動車の制御システム・組み込み系など、パフォーマンスが最優先される分野で使われる。難易度は高めだが、ゲーム業界・製造業系エンジニアには必須。",
+    frameworks: ["Unreal Engine（ゲームエンジン）", "Qt（GUIアプリ開発）", "Boost（汎用ライブラリ）"],
+    comeback: "「C++が書けるってことはメモリ管理とか低レイヤーの概念が理解できてるということなので、他の言語の習得スピードが全然違うと思います。研修のJavaやTypeScriptもサクサク進められると思いますよ。」"
+  },
+  {
+    name: "C#",
+    type: "lang",
+    category: ["eng", "app"],
+    badge: [{ label: "エンジニア寄り", cls: "badge-eng" }, { label: "アプリ・ゲーム", cls: "badge-app" }],
+    desc: "Microsoftが開発した言語。Unityを使ったゲーム開発・Windowsアプリ・業務システム開発で多く使われる。スマホゲームやPCゲームを作りたい方、Windows系の開発に進みたい方に向いている。",
+    frameworks: ["Unity（ゲームエンジン）", ".NET／ASP.NET（Webアプリ）", "Xamarin（クロスプラットフォームアプリ）", "WPF（Windowsアプリ）"],
+    comeback: "「C#とJavaは文法が似ている部分が多いので、研修のJavaパートはかなりスムーズに進められると思います。Unityの経験があればゲーム系案件にも対応できるので、そこは強みとしてアピールできますよ。」"
+  },
+  {
+    name: "Swift",
+    type: "lang",
+    category: ["app"],
+    badge: [{ label: "アプリ開発（iOS）寄り", cls: "badge-app" }],
+    desc: "AppleがiOS・macOS向けアプリ開発のために作った言語。App StoreのiOSアプリはほぼSwiftで開発されている。Objective-Cの後継として登場し、安全性と速度を両立した現代的な言語設計。",
+    frameworks: ["SwiftUI（Appleの最新UIフレームワーク）", "UIKit（従来のUIフレームワーク）", "Combine（非同期処理）", "CoreData（データ管理）"],
+    comeback: "「iOSアプリの経験があるのは貴重ですね。弊社でもアプリ開発案件は増えていますし、SwiftとTypeScriptを両方使えると、ネイティブアプリとウェブの両面で対応できるエンジニアになれます。研修でTypeScript側も固めておくと選べる案件の幅がかなり広がりますよ。」"
+  },
+  {
+    name: "Illustrator",
+    type: "tool",
+    category: ["web", "design"],
+    badge: [{ label: "WEBデザイン・グラフィック", cls: "badge-design" }],
+    desc: "Adobeのベクターグラフィックツール。拡大縮小しても画質が劣化しないベクターデータを作成する。ロゴ・アイコン・名刺・チラシなど印刷物からウェブ素材まで幅広く使われる。デザイナーの基本ツール。",
+    frameworks: ["Adobe Creative Cloud連携", "SVGエクスポート（ウェブ用）"],
+    comeback: "「Illustratorが使えればロゴや素材制作の部分は即戦力ですね。弊社のデザイナーはコーディングまで担当するので、IllustratorのスキルにFigmaとHTML/CSSが加わると、デザインから実装まで一人で完結できる強いデザイナーになれますよ。」"
+  },
+  {
+    name: "Photoshop",
+    type: "tool",
+    category: ["web", "design"],
+    badge: [{ label: "WEBデザイン寄り", cls: "badge-design" }],
+    desc: "Adobeのラスター画像編集ツール。写真の加工・レタッチ・合成・バナー制作・ウェブ用画像素材の作成に使われる。デザイナーなら必ず触るツールの一つ。Illustratorと組み合わせて使うことが多い。",
+    frameworks: ["Camera Raw（写真現像）", "Adobe Firefly（AI生成機能）"],
+    comeback: "「Photoshopが使えるのはデザイナーとして当然強みです。最近はAI機能も強化されていて、使いこなせると作業スピードが全然変わりますよ。研修でFigmaとコーディングも習得すれば、デザインから実装まで一貫して担当できるデザイナーになれます。」"
+  },
+  {
+    name: "Premiere Pro",
+    type: "tool",
+    category: ["movie"],
+    badge: [{ label: "動画・コンテンツ制作", cls: "badge-movie" }],
+    desc: "Adobeの動画編集ツール。YouTubeやSNS用の動画・企業PR動画・CM素材の編集に使われる。After Effectsと組み合わせてエフェクトを加えることが多い。動画コンテンツの需要が高まる中で価値が上がっているスキル。",
+    frameworks: ["After Effects連携（エフェクト追加）", "Adobe Audition連携（音声編集）", "Media Encoder（書き出し最適化）"],
+    comeback: "「動画編集ができるデザイナーって実は少なくて、それだけで差別化になります。ウェブサイトに動画バナーを組み込む案件や、SNS運用込みの案件も増えているので、コーディングスキルと掛け合わせると一人でできる仕事の幅がかなり広がりますよ。」"
+  },
+  {
+    name: "After Effects",
+    type: "tool",
+    category: ["movie"],
+    badge: [{ label: "動画・モーションデザイン", cls: "badge-movie" }],
+    desc: "Adobeの映像合成・モーショングラフィックスツール。テキストアニメーション・視覚効果・UIアニメーションの制作に使われる。Premiere Proで編集した動画に演出を加えたり、UI/UXのアニメーション試作にも活用される。",
+    frameworks: ["Premiere Pro連携", "Lottie（After EffectsアニメーションをWeb実装）", "CINEMA 4D連携（3D）"],
+    comeback: "「After Effectsまで使えるのはかなり強いですよ。最近ウェブサイトにアニメーションを組み込む案件が増えていて、LottieというツールでAfter Effectsのアニメーションをそのままウェブ上で動かせるんですよ。コーディングと組み合わせると表現できる幅が全然違ってきます。」"
+  },
+  {
+    name: "Figma",
+    type: "tool",
+    category: ["web", "app", "design"],
+    badge: [{ label: "WEBデザイン・UI/UX", cls: "badge-design" }],
+    desc: "現在のデザイン現場で最も使われているUI/UXデザインツール。クラウド型でチームリアルタイム共同作業が可能。ワイヤーフレームからプロトタイプ作成・デザインシステム管理まで対応。IllustratorやPhotoshopと違い無料から使える。",
+    frameworks: ["Auto Layout（レスポンシブデザイン）", "Figma Dev Mode（エンジニアへの仕様共有）", "FigJam（ホワイトボード機能）", "プラグイン多数（Unsplash・Iconifyなど）"],
+    comeback: "「Figmaが使えるのは今の現場では必須スキルになってきてるので、即戦力ですね。弊社のデザイナーはFigmaでデザインしてそのままコーディングまで担当するので、HTML/CSSの研修と組み合わせるとデザインから実装まで完全に一人で回せるようになりますよ。」"
+  }
+];
+
+function getBadgeHTML(badges) {
+  return badges.map(b => `<span class="badge ${b.cls}">${b.label}</span>`).join('');
+}
+
+function buildCards(filtered) {
+  const container = document.getElementById('cardContainer');
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="no-result">該当する言語・ツールが見つかりません</p>';
+    return;
+  }
+  container.innerHTML = filtered.map((d, i) => `
+    <div class="card" id="card-${i}">
+      <div class="card-header" onclick="toggleCard(${i})">
+        <span class="lang-name">${d.name}</span>
+        ${getBadgeHTML(d.badge)}
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="section-label">現場での使われ方</div>
+          <div class="desc">${d.desc}</div>
+        </div>
+        <hr class="divider">
+        <div>
+          <div class="section-label">主なフレームワーク・ライブラリ</div>
+          <div class="frameworks">${d.frameworks.map(f => `<span class="fw-tag">${f}</span>`).join('')}</div>
+        </div>
+        <hr class="divider">
+        <div>
+          <div class="comeback-label">💬 経験者への切り返しトーク</div>
+          <div class="comeback">${d.comeback}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(i) {
+  const card = document.getElementById('card-' + i);
+  card.classList.toggle('open');
+}
+
+let currentTab = 'all';
+let currentSearch = '';
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function renderCards() {
+  let filtered = data.filter(d => {
+    const matchTab = currentTab === 'all' ||
+      (currentTab === 'required' && d.required) ||
+      (currentTab === 'lang' && d.type === 'lang') ||
+      (currentTab === 'tool' && d.type === 'tool') ||
+      d.category.includes(currentTab);
+    const matchSearch = d.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchTab && matchSearch;
+  });
+  buildCards(filtered);
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  renderCards();
+});
+
+renderCards();
+</script>
+
+<!-- ===== 資格セクション ===== -->
+<div style="margin-top:32px;">
+  <h1 style="font-size:18px;font-weight:700;color:#4f8ef7;border-left:4px solid #4f8ef7;padding-left:12px;margin-bottom:4px;">取得可能な資格一覧</h1>
+  <p style="color:#8892a4;font-size:12px;padding-left:16px;margin-bottom:6px;">弊社で取得可能なカリキュラム総数：<span style="color:#34d399;font-weight:700;">21種</span>　｜　<span style="background:#2d1f10;color:#f59e0b;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;">💰 資格手当対象</span> マークは手当支給対象資格</p>
+
+  <div id="shikakuContainer"></div>
+</div>
+
+<style>
+.shikaku-card {
+  background: #181c27;
+  border: 1px solid #2a2f45;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.shikaku-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: #1e2333;
+  border-bottom: 1px solid #2a2f45;
+  user-select: none;
+}
+.shikaku-header:hover { background: #222840; }
+.shikaku-name { font-size:14px; font-weight:700; color:#e2e8f0; flex:1; }
+.teate-badge { background:#2d1f10; color:#f59e0b; font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px; white-space:nowrap; }
+.diff-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px; white-space:nowrap; }
+.diff-easy   { background:#1a3a2a; color:#34d399; }
+.diff-mid    { background:#1f2d3a; color:#60a5fa; }
+.diff-hard   { background:#3a1f2d; color:#f472b6; }
+.shikaku-body { display:none; padding:14px; flex-direction:column; gap:10px; }
+.shikaku-card.open .shikaku-body { display:flex; }
+.shikaku-card.open .s-chevron { transform:rotate(180deg); }
+.s-chevron { color:#8892a4; font-size:12px; transition:transform .2s; }
+.s-section-label { font-size:10px; font-weight:700; color:#8892a4; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; }
+.s-desc { font-size:13px; color:#e2e8f0; line-height:1.7; }
+.s-use { font-size:13px; color:#c7d2fe; line-height:1.7; }
+.s-difficulty-wrap { display:flex; align-items:center; gap:8px; }
+.diff-bar { display:flex; gap:3px; }
+.diff-dot { width:10px; height:10px; border-radius:50%; background:#2a2f45; }
+.diff-dot.active-easy   { background:#34d399; }
+.diff-dot.active-mid    { background:#60a5fa; }
+.diff-dot.active-hard   { background:#f472b6; }
+.s-divider { border:none; border-top:1px solid #2a2f45; }
+.teate-info { background:#2d1f10; border:1px solid #4a3010; border-left:3px solid #f59e0b; border-radius:6px; padding:8px 10px; font-size:12px; color:#fde68a; }
+</style>
+
+<script>
+const shikakuData = [
+  {
+    name: "JSTQB（ソフトウェアテスト技術者資格）",
+    teate: true,
+    diff: "mid",
+    diffLabel: "普通",
+    diffLevel: 3,
+    desc: "ソフトウェアテストの知識・スキルを証明する国際資格。世界130ヵ国以上で通用するISTQBと相互認証されており、国内外で有効。Foundation Level（合格率約50%）とAdvanced Level（合格率約20%）の2段階。受験資格不要で未経験でも挑戦可能。",
+    use: "QAエンジニア・テストエンジニア・品質保証担当。システム開発プロジェクト全般で活用でき、プロジェクトのアサイン基準になることも。上級取得でプロジェクトリーダーや品質保証マネージャーへのキャリアアップに直結。",
+    point: "国際資格のため転職市場での評価が高い。エンジニアなら持っておくと差別化できる一枚。"
+  },
+  {
+    name: "IVEC（IT検証技術者認定試験）",
+    teate: true,
+    diff: "mid",
+    diffLabel: "普通〜難",
+    diffLevel: 3,
+    desc: "テスト現場の実務力を重視したソフトウェアテスト資格。一般社団法人IT検証産業協会（IVIA）認定。アシスタント→テスター→デザイナー→アーキテクト→エバンジェリストの5クラスに分かれ、自分のレベルに合わせてステップアップできる。",
+    use: "テストエンジニア・テスター・QAエンジニア・プロジェクトリーダー。JSTQBと組み合わせることでテスト分野の専門性をより深く証明できる。求人票の歓迎条件として記載されることも増えてきている。",
+    point: "JSTQBより実務よりの内容。両方持つとテスト分野でのスキル証明が非常に強くなる。"
+  },
+  {
+    name: "SF検定（Salesforce認定資格）",
+    teate: true,
+    diff: "hard",
+    diffLabel: "難しめ",
+    diffLevel: 4,
+    desc: "世界No.1 CRM「Salesforce」に関するグローバル共通資格。管理者・開発者・コンサルタント・アーキテクトの4カテゴリで50種類以上が体系化されている。初級の認定アドミニストレーターの合格率は約60%。実務経験前提の内容が多く、試験範囲が広い。",
+    use: "Salesforceエンジニア・CRM管理者・営業支援システム担当・ITコンサルタント。世界15万社以上が導入するシステムの専門家として高い市場価値を持つ。資格保有者は非保有者より年収が平均20〜30%高いとされる。",
+    point: "APEXとセットで学ぶと相乗効果が高い。大手企業からの依頼案件で特に評価される。"
+  },
+  {
+    name: "Java Silver（Oracle認定Javaプログラマ Silver）",
+    teate: true,
+    diff: "mid",
+    diffLabel: "普通",
+    diffLevel: 3,
+    desc: "Oracle社が提供するJava資格のSilverグレード。Bronze・Silver・Goldの3段階中2番目。合格基準は65%以上の正解。受験資格不要で未経験でも挑戦可能。世界共通の国際資格で、IT業界での知名度・信頼度が高い。勉強時間の目安は未経験から約100時間程度。",
+    use: "Javaエンジニア・システム開発・アプリ開発・SES案件全般。Java案件へのアサインで有利になるほか、Gold取得の前提資格でもある。企業によっては月1万円の資格手当が設定されているほど実務評価が高い。",
+    point: "弊社研修のJavaと直結する資格。研修受講中に並行して取得を目指すのが最も効率的。"
+  },
+  {
+    name: "各種エキスパート資格",
+    teate: true,
+    diff: "hard",
+    diffLabel: "高難度",
+    diffLevel: 5,
+    desc: "各言語・プラットフォームのエキスパートレベルを証明する専門資格群。言語・分野ごとに複数種類存在し、それぞれの上位資格に相当する。弊社では研修カリキュラムと連動した複数のエキスパート資格取得をサポートしている。",
+    use: "IT業務プロフェッショナルとしてのキャリアアップ全般。特定分野の深い専門性を証明できるため、大手企業案件・高単価案件へのアサインに有利。フリーランスとして独立する際の武器にもなる。",
+    point: "これらを取得した段階で『選ぶ側』のキャリアへ移行するチャンスが生まれる。"
+  }
+];
+
+function getDiffDots(level, type) {
+  const cls = type === 'mid' ? 'active-mid' : type === 'hard' ? 'active-hard' : 'active-easy';
+  return Array.from({length:5}, (_,i) =>
+    `<div class="diff-dot ${i < level ? cls : ''}"></div>`
+  ).join('');
+}
+
+function buildShikakuCards() {
+  const container = document.getElementById('shikakuContainer');
+  container.innerHTML = shikakuData.map((d, i) => `
+    <div class="shikaku-card" id="sk-${i}">
+      <div class="shikaku-header" onclick="toggleSk(${i})">
+        <span class="shikaku-name">${d.name}</span>
+        ${d.teate ? '<span class="teate-badge">💰 資格手当対象</span>' : ''}
+        <span class="diff-badge ${d.diff === 'mid' ? 'diff-mid' : d.diff === 'hard' ? 'diff-hard' : 'diff-easy'}">${d.diffLabel}</span>
+        <span class="s-chevron">▼</span>
+      </div>
+      <div class="shikaku-body">
+        <div>
+          <div class="s-section-label">資格の概要</div>
+          <div class="s-desc">${d.desc}</div>
+        </div>
+        <hr class="s-divider">
+        <div>
+          <div class="s-section-label">どんな仕事で役立つか</div>
+          <div class="s-use">${d.use}</div>
+        </div>
+        <hr class="s-divider">
+        <div>
+          <div class="s-section-label">難易度</div>
+          <div class="s-difficulty-wrap">
+            <div class="diff-bar">${getDiffDots(d.diffLevel, d.diff)}</div>
+            <span style="font-size:12px;color:#8892a4;">${d.diffLabel}</span>
+          </div>
+        </div>
+        <hr class="s-divider">
+        <div class="teate-info">💡 ${d.point}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleSk(i) {
+  document.getElementById('sk-' + i).classList.toggle('open');
+}
+
+buildShikakuCards();
+</script>
+
+</body>
+</html>
